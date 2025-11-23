@@ -1,0 +1,146 @@
+====
+If Statement
+====
+
+void TestIf()
+{
+    if (true)
+        return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (if_statement
+        (primary_expression
+          (boolean_literal))
+        (return_statement)))))
+
+====
+If Else Statement
+====
+
+void TestIfElse()
+{
+    if (false)
+        return;
+    else
+        break;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (if_statement
+        (primary_expression
+          (boolean_literal))
+        (return_statement)
+        (break_statement)))))
+
+====
+Switch Statement
+====
+
+void TestSwitch()
+{
+    switch (value)
+    {
+    case 1:
+        break;
+    case 2:
+        break;
+    default:
+        return;
+    }
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (switch_statement
+        (primary_expression
+          (identifier))
+        (case_statement
+          (primary_expression
+            (integer_literal))
+          (break_statement))
+        (case_statement
+          (primary_expression
+            (integer_literal))
+          (break_statement))
+        (default_case
+          (return_statement))))))
+
+====
+Variable Declaration With Reference
+====
+
+void TestRefVar()
+{
+    int& Value = GetRef();
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (ref_qualifier)
+        (identifier)
+        (constructor_call
+          (custom_type
+            (identifier)))))))
+
+====
+Continue Statement
+====
+
+void TestContinue()
+{
+    continue;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (continue_statement))))
+
+====
+Return With Value
+====
+
+int GetValue()
+{
+    return 42;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (return_statement
+        (primary_expression
+          (integer_literal))))))

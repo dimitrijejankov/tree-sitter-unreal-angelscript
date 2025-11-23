@@ -1,0 +1,113 @@
+====
+Global Function With UFUNCTION
+====
+
+UFUNCTION(Category = "Test")
+void GlobalFunction()
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (ufunction_macro
+      (macro_argument_list
+        (macro_argument
+          (identifier)
+          (macro_argument_value
+            (string_literal)))))
+    (primitive_type)
+    (identifier)
+    (function_body
+      (return_statement))))
+
+====
+Mixin Function
+====
+
+mixin void MixinMethod(AActor Actor)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (custom_type
+          (identifier))
+        (identifier)))
+    (function_body
+      (return_statement))))
+
+====
+Local Function
+====
+
+local void LocalHelper()
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (return_statement))))
+
+====
+Function With Multiple Parameters
+====
+
+void MultiParam(int A, float B, FString C)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (primitive_type)
+        (identifier))
+      (parameter
+        (primitive_type)
+        (identifier))
+      (parameter
+        (custom_type
+          (identifier))
+        (identifier)))
+    (function_body
+      (return_statement))))
+
+====
+Function Returning Custom Type
+====
+
+FVector GetLocation()
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (custom_type
+      (identifier))
+    (identifier)
+    (function_body
+      (return_statement))))

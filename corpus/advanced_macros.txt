@@ -1,0 +1,136 @@
+====
+Macro With Nested Parens
+====
+
+UCLASS(meta = (ShowOnlyInnerProperties))
+class AMyActor : AActor
+{
+}
+
+---
+
+(program
+  (class_declaration
+    (uclass_macro
+      (macro_argument_list
+        (macro_argument
+          (identifier)
+          (macro_argument_list
+            (macro_argument
+              (identifier))))))
+    (identifier)
+    (custom_type
+      (identifier))))
+
+====
+UPROPERTY With Multiple Args
+====
+
+class AMyActor : AActor
+{
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Test")
+    int Value;
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (property_declaration
+      (uproperty_macro
+        (macro_argument_list
+          (macro_argument
+            (identifier))
+          (macro_argument
+            (identifier))
+          (macro_argument
+            (identifier)
+            (macro_argument_value
+              (string_literal)))))
+      (primitive_type)
+      (identifier))))
+
+====
+UPROPERTY With Access Specifier
+====
+
+class AMyActor : AActor
+{
+    UPROPERTY()
+    access:Internal
+    float SecretValue;
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (property_declaration
+      (uproperty_macro)
+      (access_specifier
+        (identifier))
+      (primitive_type)
+      (identifier))))
+
+====
+Enum With UMETA
+====
+
+UENUM()
+enum EMyEnum
+{
+    Value1,
+    Value2 UMETA(DisplayName = "Second Value")
+}
+
+---
+
+(program
+  (enum_declaration
+    (uenum_macro)
+    (identifier)
+    (enum_value
+      (identifier))
+    (enum_value
+      (identifier)
+      (umeta_macro
+        (macro_argument_list
+          (macro_argument
+            (identifier)
+            (macro_argument_value
+              (string_literal))))))))
+
+====
+Enum Value With Expression
+====
+
+enum EMyEnum
+{
+    First = 0,
+    Second = 1,
+    Third = 2
+}
+
+---
+
+(program
+  (enum_declaration
+    (identifier)
+    (enum_value
+      (identifier)
+      (primary_expression
+        (integer_literal)))
+    (enum_value
+      (identifier)
+      (primary_expression
+        (integer_literal)))
+    (enum_value
+      (identifier)
+      (primary_expression
+        (integer_literal)))))

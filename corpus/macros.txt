@@ -1,0 +1,91 @@
+====
+Basic Macro Test
+====
+
+UCLASS()
+class AExampleActor : AActor
+{
+	UPROPERTY()
+	int ExampleValue = 15;
+}
+
+---
+
+(program
+  (class_declaration
+    (uclass_macro)
+    (identifier)
+    (custom_type
+      (identifier))
+    (property_declaration
+      (uproperty_macro)
+      (primitive_type)
+      (identifier)
+      (primary_expression
+        (integer_literal)))))
+
+====
+Function Macro Test
+====
+
+UFUNCTION()
+void TestFunction()
+{
+	return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (ufunction_macro)
+    (primitive_type)
+    (identifier)
+    (function_body
+      (return_statement))))
+
+====
+Struct Macro Test
+====
+
+USTRUCT()
+struct FExampleStruct
+{
+	UPROPERTY()
+	float ExampleNumber = 4.0;
+}
+
+---
+
+(program
+  (struct_declaration
+    (ustruct_macro)
+    (identifier)
+    (property_declaration
+      (uproperty_macro)
+      (primitive_type)
+      (identifier)
+      (primary_expression
+        (float_literal)))))
+
+====
+Enum Macro Test
+====
+
+UENUM()
+enum EExampleEnum
+{
+	A,
+	B
+}
+
+---
+
+(program
+  (enum_declaration
+    (uenum_macro)
+    (identifier)
+    (enum_value
+      (identifier))
+    (enum_value
+      (identifier))))

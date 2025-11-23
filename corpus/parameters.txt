@@ -1,0 +1,140 @@
+====
+Reference Parameter Out
+====
+
+void GetValue(int&out OutValue)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (primitive_type)
+        (ref_qualifier)
+        (identifier)))
+    (function_body
+      (return_statement))))
+
+====
+Reference Parameter In
+====
+
+void ProcessData(const FData&in Data)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (custom_type
+          (identifier))
+        (ref_qualifier)
+        (identifier)))
+    (function_body
+      (return_statement))))
+
+====
+Reference Parameter Inout
+====
+
+void ModifyData(FData&inout Data)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (custom_type
+          (identifier))
+        (ref_qualifier)
+        (identifier)))
+    (function_body
+      (return_statement))))
+
+====
+Plain Reference Parameter
+====
+
+void TakeRef(int& Value)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (primitive_type)
+        (ref_qualifier)
+        (identifier)))
+    (function_body
+      (return_statement))))
+
+====
+Parameter With Default Value
+====
+
+void WithDefault(int Value = 10)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (integer_literal))))
+    (function_body
+      (return_statement))))
+
+====
+Const Parameter
+====
+
+void TakeConst(const FVector Position)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (custom_type
+          (identifier))
+        (identifier)))
+    (function_body
+      (return_statement))))

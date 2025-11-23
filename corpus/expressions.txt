@@ -1,0 +1,493 @@
+====
+Basic Member Access
+====
+
+void TestMemberAccess()
+{
+	FVector Location = MyActor.GetActorLocation();
+	Location.X = 100.0;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (custom_type
+          (identifier))
+        (identifier)
+        (call_expression
+          (member_expression
+            (primary_expression
+              (identifier))
+            (identifier))))
+      (expression_statement
+        (assignment_expression
+          (member_expression
+            (primary_expression
+              (identifier))
+            (identifier))
+          (primary_expression
+            (float_literal)))))))
+
+====
+Basic Binary Expression
+====
+
+void TestBinaryExpression()
+{
+	int result = a + b * c;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (binary_expression
+          (primary_expression
+            (identifier))
+          (binary_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (identifier))))))))
+
+====
+Basic Enum Access
+====
+
+void TestEnumAccess(EExampleEnum Input)
+{
+	switch (Input)
+	{
+	case EExampleEnum::A:
+		break;
+	case EExampleEnum::B:
+		break;
+	}
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (custom_type
+          (identifier))
+        (identifier)))
+    (function_body
+      (switch_statement
+        (primary_expression
+          (identifier))
+        (case_statement
+          (namespace_access
+            (identifier)
+            (identifier))
+          (break_statement))
+        (case_statement
+          (namespace_access
+            (identifier)
+            (identifier))
+          (break_statement))))))
+
+====
+Ternary Expression
+====
+
+void TestTernary()
+{
+    int x = a > b ? a : b;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (ternary_expression
+          (binary_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (identifier)))
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier)))))))
+
+====
+Unary Expression
+====
+
+void TestUnary()
+{
+    bool b = !flag;
+    int n = -value;
+    int m = ++counter;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (unary_expression
+          (primary_expression
+            (identifier))))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (unary_expression
+          (primary_expression
+            (identifier))))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (unary_expression
+          (primary_expression
+            (identifier)))))))
+
+====
+Postfix Expression
+====
+
+void TestPostfix()
+{
+    i++;
+    j--;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (expression_statement
+        (postfix_expression
+          (primary_expression
+            (identifier))))
+      (expression_statement
+        (postfix_expression
+          (primary_expression
+            (identifier)))))))
+
+====
+Array Subscript
+====
+
+void TestSubscript()
+{
+    int x = arr[0];
+    arr[1] = 5;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (subscript_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal))))
+      (expression_statement
+        (assignment_expression
+          (subscript_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (integer_literal)))
+          (primary_expression
+            (integer_literal)))))))
+
+====
+Constructor Call
+====
+
+void TestConstructor()
+{
+    FVector v = FVector(1.0, 2.0, 3.0);
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (custom_type
+          (identifier))
+        (identifier)
+        (constructor_call
+          (custom_type
+            (identifier))
+          (argument_list
+            (primary_expression
+              (float_literal))
+            (primary_expression
+              (float_literal))
+            (primary_expression
+              (float_literal))))))))
+
+====
+Named Argument
+====
+
+void TestNamedArg()
+{
+    Print("Hello", Duration=5.0);
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (expression_statement
+        (constructor_call
+          (custom_type
+            (identifier))
+          (argument_list
+            (primary_expression
+              (string_literal))
+            (named_argument
+              (identifier)
+              (primary_expression
+                (float_literal)))))))))
+
+====
+Compound Assignment
+====
+
+void TestCompound()
+{
+    x += 1;
+    y -= 2;
+    z *= 3;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (expression_statement
+        (assignment_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal))))
+      (expression_statement
+        (assignment_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal))))
+      (expression_statement
+        (assignment_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal)))))))
+
+====
+Cast Expression
+====
+
+void TestCast()
+{
+    APlayerController PC = Cast<APlayerController>(Controller);
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (custom_type
+          (identifier))
+        (identifier)
+        (cast_expression
+          (custom_type
+            (identifier))
+          (primary_expression
+            (identifier)))))))
+
+====
+This Expression
+====
+
+class AMyActor : AActor
+{
+    void Test()
+    {
+        AActor a = this;
+    }
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (function_declaration
+      (primitive_type)
+      (identifier)
+      (function_body
+        (variable_declaration
+          (custom_type
+            (identifier))
+          (identifier)
+          (primary_expression
+            (this_expression)))))))
+
+====
+Chained Method Calls
+====
+
+void TestChain()
+{
+    Actor.GetRootComponent().SetRelativeLocation(FVector());
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (expression_statement
+        (call_expression
+          (member_expression
+            (call_expression
+              (member_expression
+                (primary_expression
+                  (identifier))
+                (identifier)))
+            (identifier))
+          (argument_list
+            (call_expression
+              (primary_expression
+                (identifier)))))))))
+
+====
+Logical Operators
+====
+
+void TestLogical()
+{
+    bool r = a && b || c;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (binary_expression
+          (binary_expression
+            (primary_expression
+              (identifier))
+            (primary_expression
+              (identifier)))
+          (primary_expression
+            (identifier)))))))
+
+====
+Comparison Operators
+====
+
+void TestComparison()
+{
+    bool a = x == y;
+    bool b = x != y;
+    bool c = x <= y;
+    bool d = x >= y;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier))))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier))))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier))))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier)))))))

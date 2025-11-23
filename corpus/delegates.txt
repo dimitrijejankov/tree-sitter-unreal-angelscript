@@ -1,0 +1,51 @@
+====
+Delegate Declaration
+====
+
+delegate void FExampleDelegate(UObject Object, float Value);
+
+---
+
+(program
+  (delegate_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (custom_type
+          (identifier))
+        (identifier))
+      (parameter
+        (primitive_type)
+        (identifier)))))
+
+====
+Event Declaration
+====
+
+event void FExampleEvent(AActor Actor);
+
+---
+
+(program
+  (event_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (custom_type
+          (identifier))
+        (identifier)))))
+
+====
+Delegate With No Parameters
+====
+
+delegate bool FSimpleDelegate();
+
+---
+
+(program
+  (delegate_declaration
+    (primitive_type)
+    (identifier)))

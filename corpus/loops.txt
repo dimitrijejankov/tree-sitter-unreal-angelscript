@@ -1,0 +1,129 @@
+====
+For Loop Basic
+====
+
+void TestFor()
+{
+    for (int i = 0; i < 10; i++)
+    {
+        break;
+    }
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (for_statement
+        (variable_declaration_inline
+          (primitive_type)
+          (identifier)
+          (primary_expression
+            (integer_literal)))
+        (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal)))
+        (postfix_expression
+          (primary_expression
+            (identifier)))
+        (block_statement
+          (break_statement))))))
+
+====
+For Loop Multiple Init
+====
+
+void TestForMulti()
+{
+    for (int i = 0, Count = 10; i < Count; i++)
+    {
+        break;
+    }
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (for_statement
+        (variable_declaration_inline
+          (primitive_type)
+          (identifier)
+          (primary_expression
+            (integer_literal)))
+        (assignment_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (integer_literal)))
+        (binary_expression
+          (primary_expression
+            (identifier))
+          (primary_expression
+            (identifier)))
+        (postfix_expression
+          (primary_expression
+            (identifier)))
+        (block_statement
+          (break_statement))))))
+
+====
+Foreach Loop
+====
+
+void TestForeach()
+{
+    for (AActor Actor : AllActors)
+    {
+        break;
+    }
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (foreach_statement
+        (custom_type
+          (identifier))
+        (identifier)
+        (primary_expression
+          (identifier))
+        (block_statement
+          (break_statement))))))
+
+====
+While Loop
+====
+
+void TestWhile()
+{
+    while (true)
+    {
+        break;
+    }
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (while_statement
+        (primary_expression
+          (boolean_literal))
+        (block_statement
+          (break_statement))))))

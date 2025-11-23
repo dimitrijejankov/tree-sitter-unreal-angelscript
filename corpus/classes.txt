@@ -1,0 +1,216 @@
+====
+Class With Parent
+====
+
+class AMyActor : AActor
+{
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))))
+
+====
+Class With UCLASS Macro
+====
+
+UCLASS(BlueprintType)
+class AMyActor : AActor
+{
+}
+
+---
+
+(program
+  (class_declaration
+    (uclass_macro
+      (macro_argument_list
+        (macro_argument
+          (identifier))))
+    (identifier)
+    (custom_type
+      (identifier))))
+
+====
+Class With Default Statement
+====
+
+class AMyActor : AActor
+{
+    default bReplicates = true;
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (default_statement
+      (assignment_expression
+        (primary_expression
+          (identifier))
+        (primary_expression
+          (boolean_literal))))))
+
+====
+Class With Method
+====
+
+class AMyActor : AActor
+{
+    void MyMethod()
+    {
+        return;
+    }
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (function_declaration
+      (primitive_type)
+      (identifier)
+      (function_body
+        (return_statement)))))
+
+====
+Class With UFUNCTION
+====
+
+class AMyActor : AActor
+{
+    UFUNCTION(BlueprintCallable)
+    void MyMethod()
+    {
+        return;
+    }
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (function_declaration
+      (ufunction_macro
+        (macro_argument_list
+          (macro_argument
+            (identifier))))
+      (primitive_type)
+      (identifier)
+      (function_body
+        (return_statement)))))
+
+====
+Class With Constructor
+====
+
+class UMyObject : UObject
+{
+    UMyObject()
+    {
+        return;
+    }
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (constructor_declaration
+      (identifier)
+      (function_body
+        (return_statement)))))
+
+====
+Class With Destructor
+====
+
+class UMyObject : UObject
+{
+    ~UMyObject()
+    {
+        return;
+    }
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (destructor_declaration
+      (identifier)
+      (function_body
+        (return_statement)))))
+
+====
+Function With Override
+====
+
+class AMyActor : AActor
+{
+    void BeginPlay() override
+    {
+        return;
+    }
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (function_declaration
+      (primitive_type)
+      (identifier)
+      (function_qualifiers)
+      (function_body
+        (return_statement)))))
+
+====
+Function With Const
+====
+
+class AMyActor : AActor
+{
+    int GetValue() const
+    {
+        return 0;
+    }
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (function_declaration
+      (primitive_type)
+      (identifier)
+      (function_qualifiers)
+      (function_body
+        (return_statement
+          (primary_expression
+            (integer_literal)))))))

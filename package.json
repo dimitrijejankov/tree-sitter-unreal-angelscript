@@ -1,0 +1,31 @@
+{
+  "name": "tree-sitter-unreal-angelscript",
+  "version": "0.0.1",
+  "description": "Tree-sitter grammar for Unreal AngelScript",
+  "main": "bindings/node",
+  "repository": "https://github.com/unreal-engine/vscode-unreal-angelscript",
+  "author": "Epic Games",
+  "license": "MIT",
+  "devDependencies": {
+    "tree-sitter-cli": "^0.20.0"
+  },
+  "dependencies": {
+    "node-addon-api": "^7.0.0"
+  },
+  "scripts": {
+    "build": "tree-sitter generate && node-gyp build",
+    "test": "tree-sitter test && npm run test:examples",
+    "test:examples": "node test/test_examples.js",
+    "generate": "tree-sitter generate",
+    "parse": "tree-sitter parse"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.unreal-angelscript",
+      "file-types": [
+        "as"
+      ],
+      "injection-regex": "^(angelscript|as)$"
+    }
+  ]
+}

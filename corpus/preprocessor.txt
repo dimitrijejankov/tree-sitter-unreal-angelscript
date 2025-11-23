@@ -1,0 +1,50 @@
+====
+Preprocessor If
+====
+
+#if EDITOR
+class UEditorOnly
+{
+}
+#endif
+
+---
+
+(program
+  (preprocessor_directive)
+  (class_declaration
+    (identifier))
+  (preprocessor_directive))
+
+====
+Preprocessor With Else
+====
+
+#if DEBUG
+void DebugFunction()
+{
+    return;
+}
+#else
+void ReleaseFunction()
+{
+    return;
+}
+#endif
+
+---
+
+(program
+  (preprocessor_directive)
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (return_statement)))
+  (preprocessor_directive)
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (return_statement)))
+  (preprocessor_directive))

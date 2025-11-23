@@ -1,0 +1,147 @@
+====
+Access Declaration Simple
+====
+
+class UExample
+{
+    access Internal = private;
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (access_declaration
+      (identifier)
+      (access_specifier_base))))
+
+====
+Access Declaration With Classes
+====
+
+class UExample
+{
+    access Shared = private, UComponent, APlayerController;
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (access_declaration
+      (identifier)
+      (access_specifier_base)
+      (access_class_entry
+        (identifier))
+      (access_class_entry
+        (identifier)))))
+
+====
+Access Declaration With Modifiers
+====
+
+class UExample
+{
+    access ReadOnly = private, UComponent (readonly);
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (access_declaration
+      (identifier)
+      (access_specifier_base)
+      (access_class_entry
+        (identifier)
+        (identifier)))))
+
+====
+Access Declaration With Multiple Modifiers
+====
+
+class UExample
+{
+    access Special = private, UComponent (inherited, readonly);
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (access_declaration
+      (identifier)
+      (access_specifier_base)
+      (access_class_entry
+        (identifier)
+        (identifier)
+        (identifier)))))
+
+====
+Access Declaration With Wildcard
+====
+
+class UExample
+{
+    access AllReadOnly = private, * (readonly);
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (access_declaration
+      (identifier)
+      (access_specifier_base)
+      (access_class_entry
+        (identifier)))))
+
+====
+Access Specifier On Property
+====
+
+class UExample
+{
+    access:Internal
+    float Value;
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (property_declaration
+      (access_specifier
+        (identifier))
+      (primitive_type)
+      (identifier))))
+
+====
+Private Function
+====
+
+class UExample
+{
+    private void SecretMethod()
+    {
+        return;
+    }
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (function_declaration
+      (access_specifier)
+      (primitive_type)
+      (identifier)
+      (function_body
+        (return_statement)))))

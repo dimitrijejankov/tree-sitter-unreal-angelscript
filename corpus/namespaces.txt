@@ -1,0 +1,56 @@
+====
+Namespace With Body
+====
+
+namespace MyNamespace
+{
+    const FName TestName = n"Test";
+}
+
+---
+
+(program
+  (namespace_declaration
+    (identifier)
+    (variable_declaration
+      (custom_type
+        (identifier))
+      (identifier)
+      (primary_expression
+        (name_literal)))))
+
+====
+Empty Namespace Declaration
+====
+
+namespace Game::Utils
+
+---
+
+(program
+  (namespace_declaration
+    (identifier)
+    (identifier)))
+
+====
+Namespace With Function
+====
+
+namespace Helpers
+{
+    void DoSomething()
+    {
+        return;
+    }
+}
+
+---
+
+(program
+  (namespace_declaration
+    (identifier)
+    (global_function_declaration
+      (primitive_type)
+      (identifier)
+      (function_body
+        (return_statement)))))

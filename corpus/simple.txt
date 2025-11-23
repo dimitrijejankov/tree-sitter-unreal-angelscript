@@ -1,0 +1,83 @@
+====
+Class Declaration
+====
+
+class AExampleActorType : AActor
+{
+    int ExampleValue;
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (custom_type
+      (identifier))
+    (property_declaration
+      (primitive_type)
+      (identifier))))
+
+====
+Struct Declaration
+====
+
+struct FExampleStruct
+{
+    float ExampleNumber;
+}
+
+---
+
+(program
+  (struct_declaration
+    (identifier)
+    (property_declaration
+      (primitive_type)
+      (identifier))))
+
+====
+Enum Declaration
+====
+
+enum EExampleEnum
+{
+    A,
+    B,
+    C
+}
+
+---
+
+(program
+  (enum_declaration
+    (identifier)
+    (enum_value
+      (identifier))
+    (enum_value
+      (identifier))
+    (enum_value
+      (identifier))))
+
+====
+Global Function
+====
+
+void ExecuteExampleFunction(AActor InputActor)
+{
+    return;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (parameter_list
+      (parameter
+        (custom_type
+          (identifier))
+        (identifier)))
+    (function_body
+      (return_statement))))

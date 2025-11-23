@@ -1,0 +1,199 @@
+====
+Integer Literals
+====
+
+void TestInts()
+{
+    int a = 42;
+    int b = 0xFF;
+    int c = 0b1010;
+    int d = 0o77;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (integer_literal)))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (integer_literal)))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (integer_literal)))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (integer_literal))))))
+
+====
+Float Literals
+====
+
+void TestFloats()
+{
+    float a = 3.14;
+    float b = 3.14f;
+    float c = .5;
+    float d = 1.0;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (float_literal)))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (float_literal)))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (float_literal)))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (float_literal))))))
+
+====
+String Literal
+====
+
+void TestString()
+{
+    FString s = "Hello World";
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (custom_type
+          (identifier))
+        (identifier)
+        (primary_expression
+          (string_literal))))))
+
+====
+Name Literal
+====
+
+void TestName()
+{
+    FName n = n"MyName";
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (custom_type
+          (identifier))
+        (identifier)
+        (primary_expression
+          (name_literal))))))
+
+====
+Format String Literal
+====
+
+void TestFString()
+{
+    FString s = f"Value is {Value}";
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (custom_type
+          (identifier))
+        (identifier)
+        (primary_expression
+          (fstring_literal))))))
+
+====
+Boolean Literals
+====
+
+void TestBool()
+{
+    bool a = true;
+    bool b = false;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (boolean_literal)))
+      (variable_declaration
+        (primitive_type)
+        (identifier)
+        (primary_expression
+          (boolean_literal))))))
+
+====
+Nullptr Literal
+====
+
+void TestNull()
+{
+    AActor a = nullptr;
+}
+
+---
+
+(program
+  (global_function_declaration
+    (primitive_type)
+    (identifier)
+    (function_body
+      (variable_declaration
+        (custom_type
+          (identifier))
+        (identifier)
+        (primary_expression
+          (nullptr_literal))))))
